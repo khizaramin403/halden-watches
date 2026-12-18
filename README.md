@@ -2,7 +2,7 @@
 
 # HALDEN
 
-**A luxury watch store with a live 3D watch, a configurator and a full checkout.**
+**A luxury watch store with a real watch taken apart in 3D, a configurator and a full checkout.**
 
 React · Three.js · Framer Motion · Tailwind CSS
 
@@ -14,7 +14,7 @@ React · Three.js · Framer Motion · Tailwind CSS
 
 ## Overview
 
-Halden is a portfolio concept for an independent Swiss watchmaker. The centrepiece is a **procedural 3D watch built entirely in code**: lathe-turned case, applied indices, sunburst dial, bracelet links, a moving movement inside. Its hands show **your real local time**, with a smooth sweeping seconds hand.
+Halden is a portfolio concept for an independent Swiss watchmaker. The centrepiece is **a real watch photo taken apart in 3D**: straps and buckle, case, crown, dial, hands and crystal are cut from one top-down photo and separate on scroll over a real calibre. The dial is retouched with the Halden mark, and its hands show **your real local time**, with a sweeping seconds hand.
 
 > Frontend only. Catalogue data is in `src/data/watches.js`. The bag is stored in `localStorage`. Ready to connect to Shopify or a custom backend.
 
@@ -22,12 +22,12 @@ Halden is a portfolio concept for an independent Swiss watchmaker. The centrepie
 
 | Scene | Where | What it does |
 |---|---|---|
-| **Hero watch** | Home | Real-time hands. Turns and slides as you scroll, leans toward the cursor |
-| **Exploded movement** | Home "Inside" | Scroll pulls the crystal, hands, dial and bezel apart to reveal spinning gears, the balance wheel and jewels |
+| **Hero watch** | Home | Real photo with live hands. Scrolling dives the camera into the dial |
+| **Exploded watch** | Home "Inside" | Scroll tears the real photo into straps, case, crown, dial, hands and crystal, revealing the movement |
 | **Product viewer** | Product page | Drag to rotate. Strap and size changes update the model live |
 | **Configurator** | `/configure` | Model, case metal, dial, hands, strap and engraving, all rendered instantly |
 
-Every watch variant (Meridian dress, Tide diver with bezel, Atlas GMT with a 24h ring, Lune with a moonphase window) comes from one parametric model. Collection cards, the product gallery, family tiles, the bag and checkout use **real watch photos**. The 3D model drives the hero, the exploded movement, the product page's 3D tab and the configurator, where a photo cannot show your build.
+Every watch variant (Meridian dress, Tide diver with bezel, Atlas GMT with a 24h ring, Lune with a moonphase window) comes from one parametric model. Collection cards, the product gallery, family tiles, the bag and checkout use **real watch photos**. A parametric 3D model drives the product page's 3D tab and the configurator, where a photo cannot show your build.
 
 ## Features
 
