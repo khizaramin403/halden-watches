@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Box, Heart, Move3d, PenLine, ShieldCheck, Truck } from 'lucide-react'
-import { ViewerScene } from '../components/three/Scenes'
+import { ArrowLeft, Heart, Move3d, PenLine, ShieldCheck, Truck } from 'lucide-react'
+import { RealWatch } from '../components/RealWatch'
 import { Photo } from '../components/Photo'
 import { Accordion, Button } from '../components/ui/Controls'
 import { Reveal } from '../components/ui/Motion'
@@ -62,9 +62,9 @@ function ProductView({ id }) {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-[radial-gradient(60%_60%_at_50%_45%,#2a2620,#0b0a08)] sm:aspect-[5/4] lg:aspect-auto lg:h-[calc(100%-6rem)]">
             {media === '3d' ? (
               <>
-                <ViewerScene config={config} />
+                <RealWatch look={config} diameter="min(40vmin, 380px)" className="absolute inset-0" />
                 <span className="pointer-events-none absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5 text-xs text-paper-300 backdrop-blur">
-                  <Move3d size={14} /> Drag to rotate · live time · your strap and size
+                  <Move3d size={14} /> Move to tilt · live time · your strap and size
                 </span>
               </>
             ) : (
@@ -84,7 +84,7 @@ function ProductView({ id }) {
             ))}
             <button role="tab" aria-selected={media === '3d'} onClick={() => setMedia('3d')} className={`grid size-20 place-items-center rounded-2xl border-2 bg-ink-800 transition ${media === '3d' ? 'border-accent' : 'border-transparent hover:border-white/30'}`}>
               <span className="flex flex-col items-center gap-1 text-[11px] uppercase tracking-wider text-paper-200">
-                <Box size={18} /> 3D
+                <Move3d size={18} /> Live
               </span>
             </button>
           </div>

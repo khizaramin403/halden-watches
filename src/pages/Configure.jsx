@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, Link2, RotateCcw } from 'lucide-react'
-import { ViewerScene } from '../components/three/Scenes'
+import { AnimatePresence, animate, motion, useMotionValue } from 'framer-motion'
+import { ArrowLeft, ArrowRight, Check, Layers, Link2, RotateCcw } from 'lucide-react'
+import { RealWatch } from '../components/RealWatch'
 import { Button } from '../components/ui/Controls'
 import { CASES, DIALS, HANDS, LINES, SIZES, STRAPS, byId } from '../data/watches'
 import { money, useApp } from '../context/AppContext'
@@ -21,6 +21,12 @@ export default function Configure() {
     return o
   })
   const [step, setStep] = useState(0)
+  const [apart, setApart] = useState(false)
+  const explode = useMotionValue(0)
+  useEffect(() => {
+    const c = animate(explode, apart ? 1 : 0, { duration: 1.2, ease: [0.22, 1, 0.36, 1] })
+    return () => c.stop()
+  }, [apart, explode])
   const { addToCart, toast } = useApp()
   const set = (p) => {
     const next = { ...cfg, ...p }
@@ -104,9 +110,9 @@ export default function Configure() {
 
   return (
     <div className="grid grid-cols-1 min-h-screen pt-20 lg:h-screen lg:grid-cols-[1fr_440px] lg:overflow-hidden">
-      <div className="relative h-[52vh] lg:h-full">
+      <div className="relative h-[52vh] overflow-hidden lg:h-full">
         <div className="absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_45%,#2a2620,#0b0a08)]" />
-        <ViewerScene config={watch} className="absolute inset-0" />
+        <RealWatch look={cfg} explode={explode} diameter="min(34vmin, 360px)" className="absolute inset-0" />
         <div className="pointer-events-none absolute left-5 top-5 sm:left-8 sm:top-8">
           <p className="eyebrow text-accent">Configurator</p>
           <p className="h-display mt-2 text-4xl sm:text-5xl">{byId(LINES, cfg.line).name}</p>
@@ -130,6 +136,9 @@ export default function Configure() {
             className="inline-flex h-9 items-center gap-2 rounded-full bg-white/5 px-3 text-xs text-paper-200 backdrop-blur hover:bg-white/10"
           >
             <Link2 size={13} /> Share
+          </button>
+          <button onClick={() => setApart(!apart)} aria-pressed={apart} className={`inline-flex h-9 items-center gap-2 rounded-full px-3 text-xs backdrop-blur transition ${apart ? 'bg-accent text-ink-950' : 'bg-white/5 text-paper-200 hover:bg-white/10'}`}>
+            <Layers size={13} /> {apart ? 'Assemble' : 'Take it apart'}
           </button>
         </div>
       </div>
