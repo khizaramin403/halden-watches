@@ -2,15 +2,16 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { ExplodeScene, HeroScene } from '../components/three/Scenes'
+import { RealWatch, WATCH_PARTS } from '../components/RealWatch'
 import { Photo } from '../components/Photo'
 import { Button } from '../components/ui/Controls'
 import { ImageReveal, Magnetic, ParallaxImg, Reveal, SplitText, TiltCard, VelocityMarquee } from '../components/ui/Motion'
 import { LINES, PH, boutiques, img, watches } from '../data/watches'
 import { money } from '../context/AppContext'
+import { useIsMobile } from '../hooks/useMisc'
 
 const ease = [0.22, 1, 0.36, 1]
-const hero = watches[5]
+const hero = watches[1]
 
 function Clock() {
   const [t, setT] = useState(new Date())
@@ -24,15 +25,23 @@ function Clock() {
 function Hero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const fade = useTransform(scrollYProgress, [0, 0.35], [1, 0])
-  const y = useTransform(scrollYProgress, [0, 0.35], [0, -80])
-  const fade2 = useTransform(scrollYProgress, [0.5, 0.75], [0, 1])
-  const y2 = useTransform(scrollYProgress, [0.5, 0.75], [60, 0])
+  const fade = useTransform(scrollYProgress, [0, 0.3], [1, 0])
+  const y = useTransform(scrollYProgress, [0, 0.3], [0, -80])
+  // dive into the dial: the watch scales around its own centre and drifts to the middle of the screen
+  const scale = useTransform(scrollYProgress, [0.2, 0.85], [1, 3.4])
+  const mobile = useIsMobile()
+  const x = useTransform(scrollYProgress, [0.15, 0.6], ['0vw', mobile ? '0vw' : '-16vw'])
+  const vignette = useTransform(scrollYProgress, [0.55, 0.85], [0, 0.75])
+  const fade2 = useTransform(scrollYProgress, [0.72, 0.9], [0, 1])
+  const y2 = useTransform(scrollYProgress, [0.72, 0.9], [50, 0])
   return (
-    <section ref={ref} className="relative h-[220vh]">
+    <section ref={ref} className="relative h-[260vh]">
       <div className="sticky top-0 h-screen overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(50%_55%_at_70%_50%,rgba(200,169,106,.16),transparent)] max-md:bg-[radial-gradient(70%_40%_at_50%_60%,rgba(200,169,106,.16),transparent)]" />
-        <HeroScene config={hero} progress={scrollYProgress} />
+        <div className="absolute inset-0 bg-[radial-gradient(40%_55%_at_66%_50%,rgba(200,169,106,.18),transparent)] max-md:bg-[radial-gradient(70%_40%_at_50%_55%,rgba(200,169,106,.16),transparent)]" />
+        <motion.div style={{ scale, x }} className="absolute inset-0 max-md:top-[12%] md:left-[32%]">
+          <RealWatch diameter="min(44vmin, 500px)" className="absolute inset-0" />
+        </motion.div>
+        <motion.div style={{ opacity: vignette }} className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_20%,#0b0a08_75%)]" />
         <motion.div style={{ opacity: fade, y }} className="container-x pointer-events-none relative flex h-full flex-col justify-between pb-10 pt-28 md:justify-center md:pb-0 md:pt-0">
           <div>
             <p className="eyebrow text-accent">Geneva · Since 1962</p>
@@ -40,6 +49,9 @@ function Hero() {
               <SplitText text="Halden" />
             </h1>
             <p className="mt-3 max-w-xs font-display text-2xl italic text-paper-200 md:text-3xl">Time, kept beautifully.</p>
+            <p className="mt-4 hidden items-center gap-2 text-xs text-paper-300 md:flex">
+              <span className="size-1.5 animate-pulse rounded-full bg-accent" /> The hands show your time: <Clock />
+            </p>
           </div>
           <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
             <Magnetic>
@@ -52,22 +64,19 @@ function Hero() {
             </Button>
           </div>
         </motion.div>
-        <motion.div style={{ opacity: fade2, y: y2 }} className="container-x pointer-events-none absolute inset-0 flex items-center justify-end">
-          <div className="max-w-sm text-right max-md:mb-auto max-md:mt-28">
-            <p className="eyebrow justify-end text-accent">{hero.name}</p>
-            <p className="h-display mt-4 text-5xl md:text-7xl">
-              300 metres.
+        <motion.div style={{ opacity: fade2, y: y2 }} className="container-x pointer-events-none absolute inset-0 flex items-center justify-center text-center">
+          <div className="max-w-xl">
+            <p className="eyebrow justify-center text-accent">{hero.name}</p>
+            <p className="h-display mt-4 text-6xl md:text-8xl">
+              38 mm.
               <br />
-              <span className="italic text-accent">No compromise.</span>
+              <span className="italic text-accent">6.4 mm thin.</span>
             </p>
-            <Link to={`/watch/${hero.id}`} className="pointer-events-auto mt-6 inline-flex items-center gap-2 text-sm text-paper-200 hover:text-accent">
-              {money(hero.price)} · View <ArrowUpRight size={15} />
+            <Link to={`/watch/${hero.id}`} className="pointer-events-auto mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm text-paper-100 backdrop-blur transition hover:border-accent hover:text-accent">
+              {money(hero.price)} · View the watch <ArrowUpRight size={15} />
             </Link>
           </div>
         </motion.div>
-        <div className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-3 text-xs text-paper-300 md:flex">
-          <span className="size-1.5 animate-pulse rounded-full bg-accent" /> Live: <Clock />
-        </div>
       </div>
     </section>
   )
@@ -111,25 +120,24 @@ function Lines() {
 function Movement() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const explode = useTransform(scrollYProgress, [0.1, 0.6], [0, 1])
-  const labels = ['Sapphire crystal', 'Hand-set hands', 'Sunburst dial', 'H-01 calibre']
+  const explode = useTransform(scrollYProgress, [0.12, 0.62], [0, 1])
   return (
-    <section ref={ref} className="relative h-[260vh] bg-ink-900">
+    <section ref={ref} className="relative h-[300vh] bg-ink-900">
       <div className="sticky top-0 h-screen overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(45%_50%_at_50%_50%,rgba(200,169,106,.12),transparent)]" />
-        <ExplodeScene config={{ ...watches[0], strap: 'black' }} progress={explode} />
-        <div className="container-x pointer-events-none relative flex h-full flex-col justify-between py-24">
+        <div className="absolute inset-0 bg-[radial-gradient(40%_50%_at_45%_55%,rgba(200,169,106,.14),transparent)]" />
+        <RealWatch explode={explode} diameter="min(34vmin, 380px)" className="absolute inset-0 max-md:top-[8%] md:left-[14%] md:right-[18%]" />
+        <div className="container-x pointer-events-none relative flex h-full flex-col justify-between py-24 md:flex-row md:items-center">
           <div className="max-w-md">
-            <p className="eyebrow text-accent">Inside</p>
+            <p className="eyebrow text-accent">Inside · scroll to take it apart</p>
             <h2 className="h-display mt-4 text-5xl sm:text-7xl">
               212 parts.
               <br />
               <span className="italic text-accent">One heartbeat.</span>
             </h2>
           </div>
-          <div className="grid max-w-3xl grid-cols-2 gap-x-8 gap-y-3 self-end sm:grid-cols-4">
-            {labels.map((l, i) => (
-              <Label key={l} i={i} text={l} progress={explode} />
+          <div className="grid grid-cols-2 gap-x-6 gap-y-4 md:w-72 md:grid-cols-1">
+            {WATCH_PARTS.map(([t, d], i) => (
+              <Label key={t} i={i} text={t} sub={d} progress={explode} />
             ))}
           </div>
         </div>
@@ -138,12 +146,14 @@ function Movement() {
   )
 }
 
-function Label({ text, i, progress }) {
-  const o = useTransform(progress, [0.2 + i * 0.15, 0.35 + i * 0.15], [0, 1])
+function Label({ text, sub, i, progress }) {
+  const o = useTransform(progress, [0.1 + i * 0.13, 0.25 + i * 0.13], [0, 1])
+  const x = useTransform(o, [0, 1], [24, 0])
   return (
-    <motion.div style={{ opacity: o }} className="border-t border-accent/40 pt-3">
+    <motion.div style={{ opacity: o, x }} className="border-t border-accent/40 pt-2">
       <p className="font-mono text-[10px] text-accent">0{i + 1}</p>
-      <p className="mt-1 text-sm">{text}</p>
+      <p className="font-display text-xl leading-tight">{text}</p>
+      <p className="hidden text-xs text-paper-400 sm:block">{sub}</p>
     </motion.div>
   )
 }
