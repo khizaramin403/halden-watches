@@ -1,11 +1,14 @@
 export const img = (id, w = 1400) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`
 export const PH = {
   hand: '1524592094714-0f0654e20314',
-  dark: '1612817159949-195b6eb9e31a',
+  dark: '1610435883879-06a09cc1e45b',
   sunset: '1533139502658-0198f920d8e8',
-  blue: '1619134778706-7015533a6150',
+  blue: '1508962914676-134849a727f0',
   rock: '1495856458515-0637185db551',
-  minimal: '1434056886845-dac89ffe9b56',
+  minimal: '1715702485014-3860cdd32697',
+  movement: '1633451238042-85d93d267866',
+  skeleton: '1605143185650-77944b152643',
+  gears: '1609097828576-3b620e86039e',
   flatlay: '1557531365-e8b22d93dbd0',
   hourglass: '1501139083538-0139583c060f',
 }
@@ -43,15 +46,16 @@ export const LINES = [
 ]
 
 export const watches = [
-  { id: 'meridian-onyx', line: 'meridian', name: 'Meridian Onyx', price: 3400, case: 'steel', dial: 'onyx', strap: 'black', hands: 'silver', size: 38, bezel: false, ref: 'HM-38.01', isNew: false },
-  { id: 'meridian-ivory', line: 'meridian', name: 'Meridian Ivory', price: 7600, case: 'gold', dial: 'ivory', strap: 'cognac', hands: 'gold', size: 38, bezel: false, ref: 'HM-38.02', isNew: true },
-  { id: 'meridian-salmon', line: 'meridian', name: 'Meridian Salmon', price: 3600, case: 'steel', dial: 'salmon', strap: 'cognac', hands: 'blued', size: 40, bezel: false, ref: 'HM-40.03', isNew: true },
-  { id: 'tide-navy', line: 'tide', name: 'Tide Navy', price: 4200, case: 'steel', dial: 'navy', strap: 'bracelet', hands: 'silver', size: 42, bezel: true, ref: 'HT-42.01', isNew: false },
-  { id: 'tide-shadow', line: 'tide', name: 'Tide Shadow', price: 4800, case: 'black', dial: 'onyx', strap: 'rubber', hands: 'gold', size: 42, bezel: true, ref: 'HT-42.02', isNew: true },
-  { id: 'atlas-forest', line: 'atlas', name: 'Atlas Forest', price: 4500, case: 'steel', dial: 'forest', strap: 'cognac', hands: 'gold', size: 40, bezel: true, ref: 'HA-40.01', isNew: false },
-  { id: 'atlas-ivory', line: 'atlas', name: 'Atlas Ivory', price: 4300, case: 'steel', dial: 'ivory', strap: 'bracelet', hands: 'blued', size: 40, bezel: true, ref: 'HA-40.02', isNew: false },
-  { id: 'lune-navy', line: 'lune', name: 'Lune Navy', price: 8900, case: 'gold', dial: 'navy', strap: 'black', hands: 'gold', size: 40, bezel: false, ref: 'HL-40.01', isNew: false },
+  { id: 'meridian-ivory', line: 'meridian', name: 'Meridian Ivory', price: 7600, img: '1579171931975-97962e46be2d', case: 'gold', dial: 'ivory', strap: 'cognac', hands: 'gold', size: 38, bezel: false, ref: 'HM-38.02', isNew: true },
+  { id: 'meridian-pearl', line: 'meridian', name: 'Meridian Pearl', price: 3900, img: '1524592094714-0f0654e20314', case: 'gold', dial: 'ivory', strap: 'black', hands: 'gold', size: 38, bezel: false, ref: 'HM-38.04', isNew: false },
+  { id: 'meridian-sand', line: 'meridian', name: 'Meridian Sand', price: 3600, img: '1590995505834-e5380bba1865', case: 'steel', dial: 'ivory', strap: 'cognac', hands: 'silver', size: 40, bezel: false, ref: 'HM-40.03', isNew: true },
+  { id: 'meridian-snow', line: 'meridian', name: 'Meridian Snow', price: 3400, img: '1580226223521-5412ec88237a', case: 'gold', dial: 'ivory', strap: 'cognac', hands: 'gold', size: 38, bezel: false, ref: 'HM-38.06', isNew: false },
+  { id: 'tide-shadow', line: 'tide', name: 'Tide Shadow', price: 4800, img: '1610435883879-06a09cc1e45b', case: 'black', dial: 'onyx', strap: 'rubber', hands: 'silver', size: 42, bezel: true, ref: 'HT-42.02', isNew: true },
+  { id: 'tide-silver', line: 'tide', name: 'Tide Silver', price: 4200, img: '1580837428500-74aa7eefc672', case: 'steel', dial: 'ivory', strap: 'bracelet', hands: 'silver', size: 40, bezel: true, ref: 'HT-40.01', isNew: false },
+  { id: 'atlas-slate', line: 'atlas', name: 'Atlas Slate', price: 4500, img: '1715702485014-3860cdd32697', case: 'steel', dial: 'onyx', strap: 'rubber', hands: 'silver', size: 40, bezel: true, ref: 'HA-40.01', isNew: false },
+  { id: 'lune-navy', line: 'lune', name: 'Lune Navy', price: 8900, img: '1518131672697-613becd4fab5', case: 'steel', dial: 'navy', strap: 'cognac', hands: 'gold', size: 40, bezel: false, ref: 'HL-40.01', isNew: false },
 ]
+export const srcSet = (id) => [480, 800, 1200, 1600].map((w) => `${img(id, w)} ${w}w`).join(', ')
 
 export const specs = (w) => [
   ['Reference', w.ref],

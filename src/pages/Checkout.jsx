@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, Check, CreditCard, Lock, ShieldCheck } from 'lucide-react'
-import WatchArt from '../components/WatchArt'
+import ItemThumb from '../components/ItemThumb'
 import { Button, Field, Select } from '../components/ui/Controls'
 import { money, useApp } from '../context/AppContext'
 
@@ -86,7 +86,7 @@ export default function Checkout() {
 
   return (
     <section className="min-h-screen bg-paper-50 pb-24 pt-28 text-ink-950">
-      <div className="container-x grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+      <div className="container-x grid gap-10 grid-cols-1 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <Link to="/collection" className="inline-flex items-center gap-2 text-sm text-ink-600 hover:text-ink-950">
             <ArrowLeft size={15} /> Continue shopping
@@ -210,7 +210,7 @@ export default function Checkout() {
             {cart.map((it) => (
               <li key={it.key} className="flex items-center gap-4">
                 <div className="relative grid size-16 shrink-0 place-items-center rounded-2xl bg-ink-800">
-                  <WatchArt w={it.config} className="h-14" />
+                  <ItemThumb item={it} className="size-16" />
                   <span className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-accent text-[10px] font-bold text-ink-950">{it.qty}</span>
                 </div>
                 <div className="min-w-0 flex-1">

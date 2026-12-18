@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { ExplodeScene, HeroScene } from '../components/three/Scenes'
-import WatchArt from '../components/WatchArt'
+import { Photo } from '../components/Photo'
 import { Button } from '../components/ui/Controls'
 import { ImageReveal, Magnetic, ParallaxImg, Reveal, SplitText, TiltCard, VelocityMarquee } from '../components/ui/Motion'
 import { LINES, PH, boutiques, img, watches } from '../data/watches'
 import { money } from '../context/AppContext'
 
 const ease = [0.22, 1, 0.36, 1]
-const hero = watches[3]
+const hero = watches[5]
 
 function Clock() {
   const [t, setT] = useState(new Date())
@@ -90,13 +90,15 @@ function Lines() {
           return (
             <Reveal key={l.id} delay={i * 0.08}>
               <Link to={`/collection?line=${l.id}`} className="group block">
-                <TiltCard max={8} className="relative overflow-hidden rounded-[28px] border border-white/[0.07] bg-gradient-to-b from-ink-800 to-ink-900 p-6">
-                  <div className="absolute inset-x-0 top-1/3 h-1/2 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(200,169,106,.16),transparent)] opacity-0 transition duration-700 group-hover:opacity-100" />
-                  <p className="text-xs uppercase tracking-[0.2em] text-paper-400">{l.tag}</p>
-                  <WatchArt w={w} className="relative mx-auto my-6 h-64 transition duration-700 ease-[var(--ease-out)] group-hover:scale-105 group-hover:-rotate-3" />
-                  <p className="font-display text-3xl">{l.name}</p>
-                  <p className="mt-1 text-sm text-paper-300">{l.desc}</p>
-                </TiltCard>
+                <div className="relative aspect-[3/4] overflow-hidden rounded-[28px]">
+                  <Photo id={w.img} alt={w.name} className="absolute inset-0" imgClassName="transition duration-[1.4s] ease-[var(--ease-out)] group-hover:scale-[1.07]" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/10 to-transparent" />
+                  <p className="absolute left-5 top-5 rounded-full bg-ink-950/50 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-paper-100 backdrop-blur">{l.tag}</p>
+                  <div className="absolute inset-x-5 bottom-5">
+                    <p className="font-display text-3xl">{l.name}</p>
+                    <p className="mt-1 text-sm text-paper-300">{l.desc}</p>
+                  </div>
+                </div>
               </Link>
             </Reveal>
           )
@@ -154,8 +156,9 @@ function Configurator() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[32px]">
             <ParallaxImg src={img(PH.dark)} alt="Watch on dark leather" className="absolute inset-0" />
           </div>
-          <motion.div initial={{ opacity: 0, y: 40, rotate: 6 }} whileInView={{ opacity: 1, y: 0, rotate: -4 }} viewport={{ once: true }} transition={{ duration: 1.1, ease }} className="absolute -bottom-10 -right-4 w-40 rounded-3xl border border-white/10 bg-ink-900/90 p-4 backdrop-blur sm:-right-10 sm:w-52">
-            <WatchArt w={watches[2]} className="mx-auto h-40 sm:h-52" />
+          <motion.div initial={{ opacity: 0, y: 40, rotate: 6 }} whileInView={{ opacity: 1, y: 0, rotate: -4 }} viewport={{ once: true }} transition={{ duration: 1.1, ease }} className="absolute -bottom-10 -right-4 w-40 overflow-hidden rounded-3xl border border-white/10 bg-ink-900/90 p-2 backdrop-blur sm:-right-10 sm:w-52">
+            <Photo id={watches[2].img} alt={watches[2].name} className="aspect-[4/5] rounded-2xl" sizes="210px" w={500} />
+            <p className="px-2 pb-1 pt-2 text-xs text-paper-300">{watches[2].name}</p>
           </motion.div>
         </div>
         <div>
@@ -199,7 +202,7 @@ function Editorial() {
             “A watch should outlive its owner. <span className="italic text-accent">Ours are built to.</span>”
           </p>
           <p className="mt-6 text-sm text-paper-300">Élise Halden, master watchmaker</p>
-          <ImageReveal src={img(PH.minimal, 900)} alt="Minimal watch dial" className="mt-10 aspect-[16/9] rounded-[28px]" />
+          <ImageReveal src={img(PH.gears, 900)} alt="Watch movement gears" className="mt-10 aspect-[16/9] rounded-[28px]" />
         </div>
       </div>
     </section>

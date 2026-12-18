@@ -34,7 +34,7 @@ export default function Showcase() {
       <Frame src="/" scale={0.58} className="absolute left-[470px] top-[190px] z-20" />
       <Frame src="/configure" scale={0.4} className="absolute right-[-60px] top-[40px] rotate-[2deg] opacity-90"  />
       <div className="absolute bottom-[-40px] right-[80px] z-30 h-[560px] w-[280px] overflow-hidden rounded-[40px] border-[6px] border-ink-800 bg-ink-900 shadow-[0_40px_100px_-10px_rgba(0,0,0,.8)]">
-        <iframe title="mobile" src="/watch/tide-navy" scrolling="no" style={{ width: 390, height: 780, transform: 'scale(.687)', transformOrigin: '0 0', border: 0 }} />
+        <iframe title="mobile" src="/watch/lune-navy" scrolling="no" style={{ width: 390, height: 780, transform: 'scale(.687)', transformOrigin: '0 0', border: 0 }} />
       </div>
     </div>
   )

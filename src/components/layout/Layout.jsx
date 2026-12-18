@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowUpRight, Menu, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react'
 import { money, useApp } from '../../context/AppContext'
-import WatchArt from '../WatchArt'
+import ItemThumb from '../ItemThumb'
 import { Drawer } from '../ui/Overlays'
 import { Button } from '../ui/Controls'
 import { Magnetic } from '../ui/Motion'
@@ -155,7 +155,7 @@ export function CartDrawer() {
             <AnimatePresence initial={false}>
               {cart.map((it) => (
                 <motion.li key={it.key} layout initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 30, height: 0 }} className="flex gap-4">
-                  <div className="grid size-20 shrink-0 place-items-center rounded-2xl bg-ink-950"><WatchArt w={it.config} className="h-[72px]" /></div>
+                  <ItemThumb item={it} />
                   <div className="min-w-0 flex-1">
                     <div className="flex justify-between gap-2">
                       <p className="font-medium">{it.name}</p>

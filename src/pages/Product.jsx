@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Heart, Move3d, PenLine, ShieldCheck, Truck } from 'lucide-react'
+import { ArrowLeft, Box, Heart, Move3d, PenLine, ShieldCheck, Truck } from 'lucide-react'
 import { ViewerScene } from '../components/three/Scenes'
-import WatchArt from '../components/WatchArt'
+import { Photo } from '../components/Photo'
 import { Accordion, Button } from '../components/ui/Controls'
 import { Reveal } from '../components/ui/Motion'
-import { LINES, SIZES, STRAPS, byId, specs, watches } from '../data/watches'
+import { LINES, PH, SIZES, STRAPS, byId, specs, watches } from '../data/watches'
 import { money, useApp } from '../context/AppContext'
 import NotFound from './NotFound'
 
@@ -22,12 +22,17 @@ export function Swatch({ color, active, onClick, label }) {
 
 export default function Product() {
   const { id } = useParams()
+  return <ProductView key={id} id={id} />
+}
+
+function ProductView({ id }) {
   const base = watches.find((w) => w.id === id)
   const { addToCart, favorites, toggleFavorite, toast } = useApp()
   const [size, setSize] = useState(base?.size)
   const [strap, setStrap] = useState(base?.strap)
   const [engrave, setEngrave] = useState('')
   const [showEngrave, setShowEngrave] = useState(false)
+  const [media, setMedia] = useState('photo')
   const config = useMemo(() => base && { ...base, size, strap }, [base, size, strap])
   if (!base) return <NotFound />
 
@@ -39,6 +44,7 @@ export default function Product() {
       id: base.id,
       name: base.name,
       price,
+      img: base.img,
       config,
       options: { size: `${size}mm`, strap: byId(STRAPS, strap).name, engraving: engrave.trim() && `“${engrave.trim()}”` },
     })
@@ -51,13 +57,36 @@ export default function Product() {
           <ArrowLeft size={15} /> Collection
         </Link>
       </div>
-      <section className="container-x mt-6 grid gap-10 lg:grid-cols-[1.25fr_1fr]">
-        <div className="relative lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)]">
-          <div className="relative h-[460px] overflow-hidden rounded-[32px] bg-[radial-gradient(60%_60%_at_50%_45%,#2a2620,#0b0a08)] sm:h-[560px] lg:h-full">
-            <ViewerScene config={config} />
-            <span className="pointer-events-none absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5 text-xs text-paper-300 backdrop-blur">
-              <Move3d size={14} /> Drag to rotate · live time
-            </span>
+      <section className="container-x mt-6 grid gap-10 grid-cols-1 lg:grid-cols-[1.25fr_1fr]">
+        <div className="relative lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)] lg:self-start">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-[radial-gradient(60%_60%_at_50%_45%,#2a2620,#0b0a08)] sm:aspect-[5/4] lg:aspect-auto lg:h-[calc(100%-6rem)]">
+            {media === '3d' ? (
+              <>
+                <ViewerScene config={config} />
+                <span className="pointer-events-none absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5 text-xs text-paper-300 backdrop-blur">
+                  <Move3d size={14} /> Drag to rotate · live time · your strap and size
+                </span>
+              </>
+            ) : (
+              <motion.div key={media} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, ease }} className="absolute inset-0">
+                <Photo id={media === 'photo' ? base.img : PH.blue} alt={media === 'photo' ? base.name : 'Dial detail'} eager w={1600} sizes="(min-width:1024px) 55vw, 100vw" className="absolute inset-0" />
+              </motion.div>
+            )}
+          </div>
+          <div className="mt-3 flex gap-2" role="tablist" aria-label="Product media">
+            {[
+              ['photo', base.img, 'Photo'],
+              ['detail', PH.blue, 'Detail'],
+            ].map(([k, pid, l]) => (
+              <button key={k} role="tab" aria-selected={media === k} aria-label={l} onClick={() => setMedia(k)} className={`relative size-20 overflow-hidden rounded-2xl border-2 transition ${media === k ? 'border-accent' : 'border-transparent opacity-70 hover:opacity-100'}`}>
+                <Photo id={pid} alt="" w={200} sizes="80px" className="absolute inset-0" />
+              </button>
+            ))}
+            <button role="tab" aria-selected={media === '3d'} onClick={() => setMedia('3d')} className={`grid size-20 place-items-center rounded-2xl border-2 bg-ink-800 transition ${media === '3d' ? 'border-accent' : 'border-transparent hover:border-white/30'}`}>
+              <span className="flex flex-col items-center gap-1 text-[11px] uppercase tracking-wider text-paper-200">
+                <Box size={18} /> 3D
+              </span>
+            </button>
           </div>
         </div>
 
@@ -151,8 +180,10 @@ export default function Product() {
             .slice(0, 4)
             .map((w, i) => (
               <Reveal key={w.id} delay={i * 0.06}>
-                <Link to={`/watch/${w.id}`} className="group block rounded-[24px] border border-white/[0.07] bg-ink-900 p-5 transition hover:border-accent/40">
-                  <WatchArt w={w} className="mx-auto h-44 transition duration-700 group-hover:scale-105" />
+                <Link to={`/watch/${w.id}`} className="group block">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]">
+                    <Photo id={w.img} alt={w.name} className="absolute inset-0" imgClassName="transition duration-700 group-hover:scale-105" sizes="(min-width:1024px) 25vw, 50vw" />
+                  </div>
                   <p className="mt-4 font-display text-xl">{w.name}</p>
                   <p className="text-sm text-paper-400">{money(w.price)}</p>
                 </Link>

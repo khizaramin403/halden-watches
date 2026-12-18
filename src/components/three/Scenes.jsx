@@ -1,19 +1,25 @@
 import { Suspense, useRef } from 'react'
+import Boundary from './Boundary'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { ContactShadows, Float, OrbitControls, Sparkles } from '@react-three/drei'
 import { useInView, useIsMobile } from '../../hooks/useMisc'
 import { Studio, Watch } from './Watch'
 
-export function LazyCanvas({ children, className = '', camera, ...rest }) {
+/** Respect the OS reduced-motion setting: render on demand instead of every frame */
+const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+export function LazyCanvas({ children, fallback = null, className = '', camera, ...rest }) {
   const [ref, inView] = useInView({ rootMargin: '300px' })
   const mounted = useRef(false)
   if (inView) mounted.current = true
   return (
     <div ref={ref} className={className}>
       {mounted.current && (
-        <Canvas frameloop={inView ? 'always' : 'never'} dpr={[1, 1.75]} camera={camera} gl={{ antialias: true, alpha: true }} {...rest}>
-          <Suspense fallback={null}>{children}</Suspense>
-        </Canvas>
+        <Boundary fallback={fallback}>
+          <Canvas frameloop={!inView ? 'never' : REDUCED ? 'demand' : 'always'} dpr={[1, 1.75]} camera={camera} gl={{ antialias: true, alpha: true }} {...rest}>
+            <Suspense fallback={null}>{children}</Suspense>
+          </Canvas>
+        </Boundary>
       )}
     </div>
   )
@@ -36,7 +42,7 @@ function HeroRig({ config, progress }) {
     g.current.position.x += ((mobile ? 0 : 1.7) - p * (mobile ? 0 : 2.9) - g.current.position.x) * k
   })
   return (
-    <group ref={g} scale={mobile ? 0.6 : 0.92}>
+    <group ref={g} scale={mobile ? 0.6 : 0.78}>
       <Watch config={config} />
     </group>
   )

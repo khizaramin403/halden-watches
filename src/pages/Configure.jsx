@@ -103,7 +103,7 @@ export default function Configure() {
   }
 
   return (
-    <div className="grid min-h-screen pt-20 lg:h-screen lg:grid-cols-[1fr_440px] lg:overflow-hidden">
+    <div className="grid grid-cols-1 min-h-screen pt-20 lg:h-screen lg:grid-cols-[1fr_440px] lg:overflow-hidden">
       <div className="relative h-[52vh] lg:h-full">
         <div className="absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_45%,#2a2620,#0b0a08)]" />
         <ViewerScene config={watch} className="absolute inset-0" />

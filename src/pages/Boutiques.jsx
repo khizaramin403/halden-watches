@@ -60,7 +60,7 @@ export default function Boutiques() {
       </section>
 
       <section id="book" className="container-x py-24 sm:py-32">
-        <div className="grid gap-10 rounded-[36px] bg-paper-50 p-6 text-ink-950 sm:p-12 lg:grid-cols-[1fr_1.4fr]">
+        <div className="grid grid-cols-1 gap-10 rounded-[36px] bg-paper-50 p-6 text-ink-950 sm:p-12 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <p className="eyebrow text-accent-dark">Private appointment</p>
             <h2 className="h-display mt-4 text-5xl sm:text-6xl">

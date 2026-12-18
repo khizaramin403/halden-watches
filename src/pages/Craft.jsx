@@ -6,8 +6,8 @@ import { Button } from '../components/ui/Controls'
 import { PH, img } from '../data/watches'
 
 const steps = [
-  ['01', 'Design', 'Every line starts as a pencil sketch, then 40 prototypes.', PH.minimal],
-  ['02', 'Calibre', 'Our H-01 movement: 212 parts, 80 hours of power.', PH.blue],
+  ['01', 'Design', 'Every line starts as a pencil sketch, then 40 prototypes.', PH.blue],
+  ['02', 'Calibre', 'Our H-01 movement: 212 parts, 80 hours of power.', PH.movement],
   ['03', 'Assembly', 'One watchmaker builds your watch, start to finish.', PH.flatlay],
   ['04', 'Testing', '21 days of checks across six positions and three temperatures.', PH.hourglass],
 ]
