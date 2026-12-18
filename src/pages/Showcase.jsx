@@ -23,10 +23,10 @@ export default function Showcase() {
           <div className="flex items-center gap-3">
             <span className="font-display text-6xl font-medium uppercase tracking-[0.18em]">Halden</span>
           </div>
-          <span className="rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-ink-950">3D · React · Three.js</span>
+          <span className="rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-ink-950">Real photo · React</span>
         </div>
         <p className="mt-6 max-w-[390px] font-display text-[24px] font-light leading-snug text-paper-100/85">
-          Luxury watch store. Live 3D watch, configurator, checkout.
+          Luxury watch store. Real watch taken apart, configurator, checkout.
         </p>
       </div>
 
